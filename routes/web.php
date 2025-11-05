@@ -8,11 +8,9 @@ Route::get('/', [Productcontroller::class, 'index'])->name('home');
 
 // Product Routes
 Route::get('/viewproduct', [Productcontroller::class, 'index'])->name('product.view');
-Route::get('/productview', [Productcontroller::class, 'product_manage'])->name('product.list');
+Route::get('/productview', [Productcontroller::class, 'manage_product'])->name('product.list');
 Route::get('/products/add', [ProductController::class, 'product_create'])->name('product.create');
 Route::post('/product/add', [ProductController::class, 'product_save'])->name('product.save');
-Route::get('/products/{id}/edit', [ProductController::class, 'edit'])->name('product.edit');
-Route::put('/products/{id}', [ProductController::class, 'update'])->name('product.update');
 
 Route::get('/product/{product_id}/edit', [ProductController::class, 'product_edit'])
     ->name('product.edit');
